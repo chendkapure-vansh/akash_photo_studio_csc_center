@@ -48,7 +48,7 @@ export default function Hero({ lang }: HeroProps) {
               src={slide.src}
               alt={slide.alt[lang]}
               fallbackTitle={UI_COPY[lang].header.brand}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center scale-[1.02]"
             />
           </div>
         ))}

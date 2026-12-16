@@ -12,7 +12,7 @@ export default function LocationSection({ lang }: LocationSectionProps) {
   return (
     <section
       id="location"
-      className="py-14 sm:py-[68px] bg-[#FFFFFF] border-b border-[#E8F0FE] scroll-mt-20"
+      className="py-14 sm:py-[68px] bg-[#FFFFFF] border-b border-[#E8F0FE] scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <h2 className="text-[1.75rem] sm:text-[2rem] font-extrabold text-[#1A2B4A] leading-tight tracking-tight mb-7">
@@ -83,19 +83,26 @@ export default function LocationSection({ lang }: LocationSectionProps) {
             </div>
           </div>
 
-          {/* Right: Blank Map Placeholder Slot until exact Google Maps pin is provided */}
-          <div className="lg:col-span-7 app-card !bg-[#F8FBFF] border-dashed border-[#C8E0FF] min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 text-center">
+          {/* Right: Google Maps Directions Card */}
+          <div className="lg:col-span-7 app-card !bg-[#F8FBFF] border-[#C8E0FF] min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 text-center">
             <div className="w-12 h-12 rounded-[12px] bg-[#E8F4FF] border border-[#C8E0FF] text-[#1A6FD4] flex items-center justify-center mb-3">
               <MapPin className="w-6 h-6" aria-hidden="true" />
             </div>
-            <p className="text-sm font-bold text-[#1A2B4A]">
-              {lang === 'mr' ? 'Google Map लोकेशन' : 'Google Map Location'}
+            <p className="text-base font-extrabold text-[#1A2B4A]">
+              {lang === 'mr' ? 'आकाश डिजिटल फोटो स्टुडिओ, अमरावती' : 'Akash Digital Photo Studio, Amravati'}
             </p>
-            <p className="text-xs text-[#475569] mt-1 max-w-xs">
-              {lang === 'mr'
-                ? 'अचूक Google Map पिन लवकरच येथे जोडले जाईल.'
-                : 'Exact Google Map pin will be added here soon.'}
+            <p className="text-xs sm:text-sm text-[#475569] mt-1.5 max-w-md leading-relaxed">
+              {copy.addressText}
             </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Akash+Photo+Studio+Amravati+Maharashtra"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-[10px] bg-[#1A6FD4] hover:bg-[#155BB0] text-white text-sm font-bold transition-colors shadow-xs"
+            >
+              <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{lang === 'mr' ? 'Google Maps वर पहा' : 'Open in Google Maps'}</span>
+            </a>
           </div>
         </div>
       </div>

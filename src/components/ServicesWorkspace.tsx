@@ -211,7 +211,7 @@ export default function ServicesWorkspace({
   return (
     <section
       id="services-hub"
-      className="py-10 sm:py-16 bg-[#F0F6FF] border-b border-[#E8F0FE] scroll-mt-20"
+      className="py-10 sm:py-16 bg-[#F0F6FF] border-b border-[#E8F0FE] scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Clean Section Heading */}

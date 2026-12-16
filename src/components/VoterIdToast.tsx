@@ -16,15 +16,14 @@ export default function VoterIdToast({ lang }: VoterIdToastProps) {
   const [isOpen, setIsOpen] = useState(false);
   const hasShownOnceRef = useRef(false);
 
-  // First popup appears 10s after page load; every subsequent popup appears 60s after closing
+  // Show popup once 10s after page load; do not re-open after user dismisses it
   useEffect(() => {
-    if (isOpen) return;
+    if (isOpen || hasShownOnceRef.current) return;
 
-    const delay = hasShownOnceRef.current ? REPEAT_DELAY_MS : INITIAL_DELAY_MS;
     const timer = window.setTimeout(() => {
       hasShownOnceRef.current = true;
       setIsOpen(true);
-    }, delay);
+    }, INITIAL_DELAY_MS);
 
     return () => window.clearTimeout(timer);
   }, [isOpen]);
@@ -68,15 +67,17 @@ export default function VoterIdToast({ lang }: VoterIdToastProps) {
 
       {/* Centered Popup Card — Soft Cohesive Light Sky Surface */}
       <div className="relative z-10 w-full max-w-[380px] max-h-[90vh] overflow-y-auto bg-gradient-to-b from-[#F7FBFF] to-[#EAF3FF] border border-[#BFD9FF] rounded-[18px] shadow-[0_18px_48px_rgba(26,43,74,0.26)]">
-        {/* Top-right Close (X) Button */}
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label={lang === 'mr' ? 'बंद करा' : 'Close'}
-          className="absolute top-3 right-3 z-10 w-8 h-8 rounded-[8px] bg-white/95 hover:bg-white border border-[#C8E0FF] text-[#475569] hover:text-[#1A2B4A] flex items-center justify-center transition-colors cursor-pointer shadow-xs"
-        >
-          <X className="w-4 h-4" aria-hidden="true" />
-        </button>
+        {/* Top-right Close (X) Bar */}
+        <div className="flex justify-end px-3 pt-2.5 pb-1.5 bg-[#EAF3FF] border-b border-[#CFE2FF]">
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label={lang === 'mr' ? 'बंद करा' : 'Close'}
+            className="w-8 h-8 rounded-[8px] bg-white hover:bg-[#F8FAFC] border border-[#C8E0FF] text-[#475569] hover:text-[#1A2B4A] flex items-center justify-center transition-colors cursor-pointer shadow-xs"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
 
         {/* Realistic Full-Bleed Blurred PVC Voter ID Card */}
         <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#CFE2FF] bg-[#E4F0FF] select-none">
@@ -108,7 +109,7 @@ export default function VoterIdToast({ lang }: VoterIdToastProps) {
             className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#16A34A] hover:bg-[#15803D] text-white text-[0.95rem] font-bold transition-colors cursor-pointer whitespace-nowrap shadow-[0_6px_16px_rgba(22,163,74,0.28)]"
           >
             <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Click Here</span>
+            <span>{lang === 'mr' ? 'इथे क्लिक करा' : 'Click Here'}</span>
           </a>
         </div>
       </div>

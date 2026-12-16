@@ -35,7 +35,7 @@ export default function Header({
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-[0.82rem] min-[390px]:text-[0.9rem] sm:text-[1.04rem] xl:text-[1.1rem] font-extrabold tracking-tight text-[#1A2B4A] group-hover:text-[#1A6FD4] transition-colors leading-tight whitespace-nowrap truncate">
+              <span className="text-[0.75rem] min-[390px]:text-[0.86rem] sm:text-[1.04rem] xl:text-[1.1rem] font-extrabold tracking-tight text-[#1A2B4A] group-hover:text-[#1A6FD4] transition-colors leading-tight whitespace-nowrap truncate">
                 {copy.brand}
               </span>
               <span className="hidden xl:inline-flex items-center gap-1 text-[0.68rem] font-bold uppercase tracking-[0.04em] text-[#1A6FD4] bg-[#E8F4FF] border border-[#C8E0FF] rounded-[8px] px-2 py-0.5 whitespace-nowrap shrink-0">

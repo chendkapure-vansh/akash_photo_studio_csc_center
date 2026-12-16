@@ -57,6 +57,10 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'mr' ? 'mr' : 'en';
+    document.title =
+      lang === 'mr'
+        ? 'आकाश फोटो स्टुडिओ & कॉमन सर्व्हिस सेंटर, अमरावती | Akash Photo Studio & CSC Center'
+        : 'Akash Digital Photo Studio & CSC Center, Amravati';
   }, [lang]);
 
   // Clear temporary highlight ring after user settles on the deep-linked card
