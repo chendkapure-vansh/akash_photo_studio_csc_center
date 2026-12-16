@@ -1,0 +1,6 @@
+{
+  "name": "Akash Photo Studio & CSC Center",
+  "description": "Bilingual Marathi & English web application for Akash Photo Studio & Authorized CSC Digital Seva Center — photography, framing, and citizen e-governance services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,104 @@
+import { Clock, MapPin, Phone } from 'lucide-react';
+import { SHOP_CONTACT, UI_COPY } from '../data/content';
+import { Language } from '../types';
+
+interface LocationSectionProps {
+  lang: Language;
+}
+
+export default function LocationSection({ lang }: LocationSectionProps) {
+  const copy = UI_COPY[lang].location;
+
+  return (
+    <section
+      id="location"
+      className="py-14 sm:py-[68px] bg-[#FFFFFF] border-b border-[#E8F0FE] scroll-mt-20"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <h2 className="text-[1.75rem] sm:text-[2rem] font-extrabold text-[#1A2B4A] leading-tight tracking-tight mb-7">
+          {copy.heading}
+        </h2>
+
+        {/* 2-Column Split: Left Address, Single Timing & Real Phones | Right Blank Map Slot */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left Info Card */}
+          <div className="lg:col-span-5 app-card p-[22px] flex flex-col justify-center">
+            <div className="space-y-5">
+              {/* Address */}
+              <div className="flex items-start gap-3.5">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] bg-[#E8F4FF] border border-[#C8E0FF] text-[#1A6FD4] shrink-0 mt-0.5">
+                  <MapPin className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-[0.72rem] font-bold uppercase tracking-[0.05em] text-[#1A6FD4] mb-1">
+                    {copy.addressLabel}
+                  </p>
+                  <p className="text-[0.95rem] font-semibold text-[#1A2B4A] leading-[1.65]">
+                    {copy.addressText}
+                  </p>
+                </div>
+              </div>
+
+              {/* Single Timing */}
+              <div className="flex items-start gap-3.5 pt-4 border-t border-[#E8F0FE]">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] bg-[#E8F4FF] border border-[#C8E0FF] text-[#1A6FD4] shrink-0 mt-0.5">
+                  <Clock className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div className="space-y-1">
+                  <p className="text-[0.72rem] font-bold uppercase tracking-[0.05em] text-[#1A6FD4]">
+                    {copy.timingLabel}
+                  </p>
+                  <p className="text-[0.95rem] font-semibold text-[#1A2B4A] leading-[1.6] tabular-nums">
+                    {copy.timingText}
+                  </p>
+                </div>
+              </div>
+
+              {/* Both Real Phone Numbers */}
+              <div className="flex items-start gap-3.5 pt-4 border-t border-[#E8F0FE]">
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-[10px] bg-[#E8F4FF] border border-[#C8E0FF] text-[#1A6FD4] shrink-0 mt-0.5">
+                  <Phone className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-[0.72rem] font-bold uppercase tracking-[0.05em] text-[#1A6FD4] mb-1">
+                    {copy.phoneLabel}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem] font-bold text-[#1A2B4A] tabular-nums">
+                    <a
+                      href={SHOP_CONTACT.callHref}
+                      className="hover:text-[#1A6FD4] transition-colors"
+                    >
+                      {SHOP_CONTACT.primaryPhoneDisplay}
+                    </a>
+                    <span className="text-[#CBD5E1]">/</span>
+                    <a
+                      href={SHOP_CONTACT.secondaryCallHref}
+                      className="hover:text-[#1A6FD4] transition-colors"
+                    >
+                      {SHOP_CONTACT.secondaryPhoneDisplay}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Blank Map Placeholder Slot until exact Google Maps pin is provided */}
+          <div className="lg:col-span-7 app-card !bg-[#F8FBFF] border-dashed border-[#C8E0FF] min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 text-center">
+            <div className="w-12 h-12 rounded-[12px] bg-[#E8F4FF] border border-[#C8E0FF] text-[#1A6FD4] flex items-center justify-center mb-3">
+              <MapPin className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <p className="text-sm font-bold text-[#1A2B4A]">
+              {lang === 'mr' ? 'Google Map लोकेशन' : 'Google Map Location'}
+            </p>
+            <p className="text-xs text-[#475569] mt-1 max-w-xs">
+              {lang === 'mr'
+                ? 'अचूक Google Map पिन लवकरच येथे जोडले जाईल.'
+                : 'Exact Google Map pin will be added here soon.'}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
