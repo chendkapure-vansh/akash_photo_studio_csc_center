@@ -83,26 +83,36 @@ export default function LocationSection({ lang }: LocationSectionProps) {
             </div>
           </div>
 
-          {/* Right: Google Maps Directions Card */}
-          <div className="lg:col-span-7 app-card !bg-[#F8FBFF] border-[#C8E0FF] min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 text-center">
-            <div className="w-12 h-12 rounded-[12px] bg-[#E8F4FF] border border-[#C8E0FF] text-[#1A6FD4] flex items-center justify-center mb-3">
-              <MapPin className="w-6 h-6" aria-hidden="true" />
+          {/* Right: Google Maps Embed Card */}
+          <div className="lg:col-span-7 app-card overflow-hidden !p-0 border-[#C8E0FF] bg-[#F8FBFF] flex flex-col min-h-[300px] sm:min-h-[360px]">
+            <iframe
+              title={
+                lang === 'mr'
+                  ? 'आकाश डिजिटल फोटो स्टुडिओ, अमरावती नकाशा'
+                  : 'Akash Digital Photo Studio, Amravati Map'
+              }
+              src="https://maps.google.com/maps?q=Akash%20Digital%20Photo%20Studio%2C%20Amravati%2C%20Maharashtra&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              className="w-full flex-1 min-h-[250px] sm:min-h-[310px] border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+            <div className="px-4 py-3 bg-[#F8FBFF] border-t border-[#C8E0FF] flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs sm:text-sm font-semibold text-[#1A2B4A] truncate">
+                {lang === 'mr'
+                  ? 'आकाश डिजिटल फोटो स्टुडिओ, अमरावती'
+                  : 'Akash Digital Photo Studio, Amravati'}
+              </p>
+              <a
+                href="https://maps.app.goo.gl/xo9Ftt1UxgZDJA738"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] bg-[#1A6FD4] hover:bg-[#155BB0] text-white text-xs sm:text-sm font-bold transition-colors shrink-0"
+              >
+                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{lang === 'mr' ? 'Google Maps वर पहा' : 'Open in Google Maps'}</span>
+              </a>
             </div>
-            <p className="text-base font-extrabold text-[#1A2B4A]">
-              {lang === 'mr' ? 'आकाश डिजिटल फोटो स्टुडिओ, अमरावती' : 'Akash Digital Photo Studio, Amravati'}
-            </p>
-            <p className="text-xs sm:text-sm text-[#475569] mt-1.5 max-w-md leading-relaxed">
-              {copy.addressText}
-            </p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Akash+Photo+Studio+Amravati+Maharashtra"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 min-h-[42px] px-5 py-2 rounded-[10px] bg-[#1A6FD4] hover:bg-[#155BB0] text-white text-sm font-bold transition-colors shadow-xs"
-            >
-              <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{lang === 'mr' ? 'Google Maps वर पहा' : 'Open in Google Maps'}</span>
-            </a>
           </div>
         </div>
       </div>

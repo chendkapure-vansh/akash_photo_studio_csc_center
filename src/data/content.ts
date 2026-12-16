@@ -862,7 +862,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 export const TRUST_METRICS: TrustMetric[] = [
   {
     id: 'beneficiaries',
-    value: { mr: '५००+', en: '500+' },
+    value: { mr: '२,०००+', en: '2,000+' },
     label: { mr: 'समाधानी ग्राहक', en: 'Happy Customers' },
   },
   {
@@ -914,6 +914,39 @@ export const TESTIMONIALS: TestimonialItem[] = [
     },
     name: { mr: 'प्रिया देशमुख', en: 'Priya Deshmukh' },
     serviceTag: { mr: 'Photo Keychain', en: 'Photo Keychain' },
+    area: { mr: 'वडरपुरा', en: 'Wadarpura' },
+  },
+  {
+    id: 'rev-4',
+    rating: 5,
+    review: {
+      mr: 'अर्जंट पासपोर्ट फोटो आणि आधार PVC कार्ड फक्त १५ मिनिटांत मिळाले. फोटोची क्लॅरिटी आणि लॅमिनेशन एकदम उत्तम आहे.',
+      en: 'Got urgent passport photos and an Aadhaar PVC card in just 15 minutes. Photo clarity and lamination quality are top-notch.',
+    },
+    name: { mr: 'अमित वानखडे', en: 'Amit Wankhade' },
+    serviceTag: { mr: 'पासपोर्ट फोटो व PVC', en: 'Passport Photo & PVC' },
+    area: { mr: 'पंचशील नगर', en: 'Panchsheel Nagar' },
+  },
+  {
+    id: 'rev-5',
+    rating: 5,
+    review: {
+      mr: 'माझ्या मुलीच्या लग्नाची फोटोग्राफी आणि व्हिडिओग्राफी आकाश स्टुडिओने केली. अल्बम आणि एडिटिंग पाहून सगळे नातेवाईक खुश झाले.',
+      en: 'Akash Studio covered my daughter’s wedding photography and videography. Everyone in the family loved the album and video editing.',
+    },
+    name: { mr: 'संजय इंगळे', en: 'Sanjay Ingale' },
+    serviceTag: { mr: 'लग्न फोटोग्राफी', en: 'Wedding Photography' },
+    area: { mr: 'अमरावती', en: 'Amravati' },
+  },
+  {
+    id: 'rev-6',
+    rating: 5,
+    review: {
+      mr: 'पॅन कार्ड दुरुस्ती आणि रेशन कार्ड E-KYC साठी खूप मदत झाली. प्रत्येक स्टेप समजावून सांगितली आणि काम वेळेत पूर्ण केले.',
+      en: 'Very helpful for PAN card correction and Ration Card e-KYC. They explained every step clearly and completed the work on time.',
+    },
+    name: { mr: 'कविता मोरे', en: 'Kavita More' },
+    serviceTag: { mr: 'पॅन व E-KYC सेवा', en: 'PAN & e-KYC Service' },
     area: { mr: 'वडरपुरा', en: 'Wadarpura' },
   },
 ];
